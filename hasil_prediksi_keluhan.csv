@@ -1,0 +1,151 @@
+teks_keluhan,kategori,prediksi_kategori,skor_keyakinan
+Jadwal kuliah pengganti sering bentrok dengan mata kuliah lain tanpa pemberitahuan awal.,Akademik,Akademik,0.9952
+Pendingin ruangan di gedung kuliah lantai tiga tidak berfungsi sehingga kelas terasa panas.,Fasilitas,Fasilitas,1.0
+Koneksi Wi-Fi kampus di gedung perkuliahan sering terputus saat mengunggah tugas ke LMS.,Teknologi,Teknologi,0.9951
+Dosen pengampu belum mengunggah materi perkuliahan minggu ini ke portal akademik.,Akademik,Akademik,0.9951
+Proyektor di ruang kelas sering mati mendadak saat presentasi kelompok berlangsung.,Fasilitas,Fasilitas,0.9889
+Portal Sistem Informasi Akademik mengalami error 504 saat masa pengisian KRS berlangsung.,Teknologi,Teknologi,0.9827
+Proses pengisian KRS di awal semester selalu lambat dan sulit diakses saat jam sibuk.,Akademik,Akademik,0.9874
+Ketersediaan colokan listrik di ruang baca perpustakaan sangat terbatas untuk laptop mahasiswa.,Fasilitas,Fasilitas,1.0
+Aplikasi e-learning kampus sangat lambat memuat halaman kuis online ketika diakses bersamaan.,Teknologi,Teknologi,0.994
+Nilai ujian tengah semester belum keluar padahal sudah melewati batas waktu pengumuman.,Akademik,Akademik,0.9958
+Toilet mahasiswa di gedung laboratorium lantai dua sering kehabisan air dan kurang bersih.,Fasilitas,Fasilitas,1.0
+Reset kata sandi akun email institusi membutuhkan waktu lama karena tidak ada fitur otomatis.,Teknologi,Teknologi,0.9941
+Batas waktu pengumpulan tugas praktikum terlalu singkat dan bertabrakan dengan kuis.,Akademik,Akademik,0.9952
+Kursi kuliah di beberapa ruang kelas sudah goyang dan meja lipatnya banyak yang rusak.,Fasilitas,Fasilitas,1.0
+Komputer di laboratorium pemrograman masih lambat dan sering hang saat menjalankan IDE.,Teknologi,Teknologi,0.9751
+Kurangnya kejelasan silabus dan rubrik penilaian untuk proyek akhir mata kuliah.,Akademik,Akademik,0.9953
+Area parkir sepeda motor sering penuh dan tidak memiliki atap pelindung dari hujan.,Fasilitas,Fasilitas,1.0
+Sistem absensi QR code di kelas gagal memindai meski kamera ponsel mahasiswa sudah fokus.,Teknologi,Teknologi,0.9941
+Dosen pembimbing akademik sulit dihubungi saat masa konsultasi perwalian berlangsung.,Akademik,Akademik,0.9954
+Lampu penerangan di jalan menuju asrama mati pada malam hari dan membahayakan pejalan kaki.,Fasilitas,Fasilitas,0.5625
+Sertifikat SSL pada situs perpustakaan digital kadaluarsa sehingga muncul peringatan keamanan.,Teknologi,Teknologi,0.9956
+Jadwal ujian susulan tidak diumumkan secara merata melalui pengumuman resmi prodi.,Akademik,Akademik,0.9588
+Kapasitas tempat duduk di kantin kampus tidak mencukupi saat jam istirahat siang.,Fasilitas,Fasilitas,0.9748
+Notifikasi pengumuman dari aplikasi mobile kampus tidak muncul secara real-time di Android.,Teknologi,Teknologi,0.756
+Perubahan jam praktikum secara mendadak membuat mahasiswa kesulitan mengatur jadwal.,Akademik,Akademik,0.9955
+Pintu ruang laboratorium komputer sulit dikunci dan gagangnya longgar.,Fasilitas,Fasilitas,0.9464
+Server penyimpanan file praktikum sering penuh sehingga mahasiswa gagal mengunggah kode.,Teknologi,Teknologi,0.9941
+Kesulitan mendapatkan surat pengantar magang dari bagian administrasi akademik.,Akademik,Akademik,0.996
+Mikrofon dan pengeras suara di auditorium sering berdengung saat acara seminar berlangsung.,Fasilitas,Fasilitas,1.0
+Jaringan internet di area asrama mahasiswa memiliki kecepatan unggah yang sangat rendah.,Teknologi,Teknologi,0.9966
+Jumlah SKS yang dapat diambil tidak sesuai dengan indeks prestasi semester sebelumnya.,Akademik,Akademik,0.6922
+Atap selasar penghubung antar gedung bocor saat hujan deras sehingga lantai menjadi licin.,Fasilitas,Fasilitas,1.0
+Sistem pembayaran UKT melalui virtual account sering terlambat terverifikasi otomatis.,Teknologi,Teknologi,0.994
+Pembagian kelompok tugas besar terasa kurang merata dan tidak ada mekanisme peninjauan.,Akademik,Akademik,0.996
+Ketersediaan air minum isi ulang di gedung perkuliahan sering kosong sejak siang hari.,Fasilitas,Fasilitas,1.0
+Perangkat lunak simulasi di komputer lab belum diperbarui ke versi yang diminta modul.,Teknologi,Teknologi,0.9942
+Informasi mengenai jadwal seminar proposal tugas akhir sering berubah mendekati hari H.,Akademik,Akademik,0.9953
+Ruang diskusi kelompok di perpustakaan jumlahnya terlalu sedikit dibanding kebutuhan mahasiswa.,Fasilitas,Fasilitas,1.0
+Login Single Sign-On kampus sering meminta verifikasi ulang berkali-kali dalam satu sesi.,Teknologi,Teknologi,0.991
+Modul praktikum yang dibagikan masih menggunakan versi lama dan berbeda dengan arahan asisten.,Akademik,Akademik,0.9883
+Papan tulis di ruang kelas sudah kusam dan spidol yang disediakan sering habis tintanya.,Fasilitas,Fasilitas,1.0
+Tampilan portal akademik di layar ponsel tidak responsif dan tombol simpan sulit diklik.,Teknologi,Teknologi,0.9923
+Waktu bimbingan skripsi terlalu terbatas sehingga progres revisi menjadi terhambat.,Akademik,Akademik,0.6503
+Ventilasi udara di ruang laboratorium kimia kurang baik dan membuat ruangan terasa pengap.,Fasilitas,Fasilitas,1.0
+Kabel LAN di meja komputer laboratorium banyak yang longgar sehingga koneksi putus nyambung.,Teknologi,Teknologi,0.9964
+Transkrip nilai sementara di sistem akademik belum diperbarui setelah perbaikan nilai.,Akademik,Akademik,0.9914
+Jam operasional perpustakaan tutup terlalu cepat menjelang pekan ujian akhir semester.,Fasilitas,Fasilitas,0.993
+Aplikasi presensi berbasis lokasi GPS sering salah mendeteksi mahasiswa berada di luar kampus.,Teknologi,Teknologi,0.9945
+Kurangnya sesi asistensi atau responsi sebelum ujian akhir semester untuk mata kuliah sulit.,Akademik,Akademik,0.9958
+Lapangan olahraga kampus tergenang air setelah hujan karena saluran drainase tersumbat.,Fasilitas,Fasilitas,1.0
+Fitur unduh kartu ujian di sistem akademik menghasilkan file PDF kosong atau rusak.,Teknologi,Teknologi,0.801
+Pengumuman libur kuliah dan kelas pengganti sering terlambat disampaikan oleh jurusan.,Akademik,Akademik,0.9963
+Loket pelayanan mahasiswa kurang tertata dan belum memiliki ruang tunggu yang nyaman.,Fasilitas,Fasilitas,1.0
+Database jurnal berlangganan kampus tidak bisa diakses menggunakan jaringan Wi-Fi asrama.,Teknologi,Teknologi,0.9942
+Prosedur pengajuan cuti akademik terasa berbelit-belit dan memakan waktu lama.,Akademik,Akademik,0.8415
+Kunci loker penyimpanan barang mahasiswa di gedung olahraga banyak yang rusak.,Fasilitas,Fasilitas,1.0
+Email notifikasi tagihan semester masuk ke folder spam dan tidak terbaca oleh mahasiswa.,Teknologi,Teknologi,0.9919
+Dosen sering terlambat memulai kelas daring tanpa konfirmasi di grup perkuliahan.,Akademik,Akademik,0.9956
+Lift di gedung rektorat sering mengalami gangguan dan berbunyi keras saat bergerak.,Fasilitas,Fasilitas,0.8899
+Sistem antrean layanan IT helpdesk belum memiliki fitur pelacakan status tiket secara daring.,Teknologi,Teknologi,0.9942
+Ketersediaan mata kuliah pilihan di semester ganjil sangat terbatas untuk angkatan kami.,Akademik,Akademik,0.8889
+Tempat sampah di sekitar taman belajar sudah penuh namun belum diangkut petugas.,Fasilitas,Fasilitas,1.0
+Komputer di lab jaringan sering terkena restart otomatis saat sedang konfigurasi server.,Teknologi,Teknologi,0.9951
+Penilaian keaktifan kelas kurang transparan karena tidak ada rekap presensi dan partisipasi.,Akademik,Akademik,0.996
+Tirai jendela di ruang kelas rusak sehingga sinar matahari menyilaukan layar proyektor.,Fasilitas,Fasilitas,1.0
+Kapasitas penyimpanan cloud akun mahasiswa terlalu kecil untuk menampung file proyek video.,Teknologi,Teknologi,0.9952
+Jadwal laboratorium bentrok dengan jadwal kuliah wajib dari program studi.,Akademik,Akademik,0.8747
+Ketersediaan peralatan praktikum elektronika di laboratorium tidak sebanding dengan jumlah mahasiswa.,Fasilitas,Fasilitas,1.0
+Halaman pengisian kuesioner evaluasi dosen macet di langkah terakhir saat tombol kirim ditekan.,Teknologi,Teknologi,0.9941
+Surat keterangan aktif kuliah untuk keperluan beasiswa diproses lebih dari satu minggu.,Akademik,Akademik,0.9953
+Tangga darurat gedung perkuliahan kurang terawat dan pencahayaannya redup.,Fasilitas,Fasilitas,1.0
+Autentikasi dua faktor akun kampus tidak mengirimkan kode OTP ke nomor mahasiswa.,Teknologi,Teknologi,0.9946
+Tidak ada rekaman ulang perkuliahan daring bagi mahasiswa yang terkendala sakit.,Akademik,Akademik,0.9897
+Pendingin ruangan di laboratorium komputer terlalu dingin dan pengatur suhunya rusak.,Fasilitas,Fasilitas,1.0
+Bandwidth internet kampus menurun drastis pada sore hari sehingga video kuliah patah-patah.,Teknologi,Teknologi,0.9904
+Kapasitas kelas untuk mata kuliah wajib sudah penuh sebelum masa perwalian berakhir.,Akademik,Akademik,0.9959
+Mushola kampus membutuhkan tambahan tempat wudhu agar tidak mengantre panjang saat zuhur.,Fasilitas,Akademik,0.5209
+Aplikasi peminjaman ruangan daring sering mengalami jadwal ganda karena bug sinkronisasi.,Teknologi,Teknologi,0.9942
+Umpan balik terhadap tugas mingguan jarang diberikan sehingga mahasiswa tidak tahu kesalahannya.,Akademik,Akademik,0.9954
+Meja di area kerja bersama banyak yang permukaannya terkelupas dan tidak rata.,Fasilitas,Fasilitas,0.9999
+Lisensi perangkat lunak statistik pada komputer lab sudah kedaluwarsa sejak awal bulan.,Teknologi,Teknologi,0.9942
+Ketentuan konversi SKS untuk program pertukaran mahasiswa belum dijelaskan secara rinci.,Akademik,Akademik,0.9957
+Klinik kesehatan kampus kekurangan stok obat dasar saat mahasiswa membutuhkan pertolongan.,Fasilitas,Akademik,0.6638
+Mesin absensi sidik jari di pintu laboratorium sering gagal membaca jari mahasiswa.,Teknologi,Teknologi,0.7013
+Jadwal bimbingan kerja praktik berbenturan dengan jam kuliah reguler.,Akademik,Akademik,0.6444
+Papan petunjuk arah menuju ruang ujian bagi mahasiswa baru kurang jelas terlihat.,Fasilitas,Fasilitas,1.0
+Pencarian katalog buku di website perpustakaan sering error saat memakai kata kunci dua kata.,Teknologi,Teknologi,0.9959
+Informasi beasiswa internal kampus kurang tersosialisasikan dengan baik kepada mahasiswa baru.,Akademik,Akademik,0.9952
+Keran air di area tempat cuci tangan kantin bocor dan membasahi lantai sekitar.,Fasilitas,Fasilitas,1.0
+Router Wi-Fi di lantai dua gedung fakultas tidak memancarkan sinyal sama sekali sejak pagi.,Teknologi,Teknologi,0.9961
+Pengajuan pindah kelas paralel membutuhkan tanda tangan berlapis yang memakan waktu.,Akademik,Akademik,0.9956
+Kualitas kebersihan ruang kelas setelah jam kuliah sore sering terabaikan.,Fasilitas,Fasilitas,1.0
+Sistem unggah berkas beasiswa membatasi ukuran file terlalu kecil dan formatnya sering ditolak.,Teknologi,Teknologi,0.994
+Materi ujian akhir banyak keluar dari topik yang dibahas selama perkuliahan di kelas.,Akademik,Akademik,0.9971
+Jalur pedestrian menuju gerbang belakang berlubang dan licin saat musim hujan.,Fasilitas,Fasilitas,1.0
+Akun LMS mahasiswa baru belum otomatis terhubung dengan mata kuliah yang sudah di-KRS.,Teknologi,Teknologi,0.9843
+Asisten praktikum kurang konsisten dalam memberikan standar penilaian laporan mingguan.,Akademik,Akademik,0.9957
+Fasilitas parkir sepeda di dekat gedung informatika belum dilengkapi rak pengaman.,Fasilitas,Fasilitas,1.0
+Kamera webcam pada komputer ruang ujian daring banyak yang tidak terdeteksi sistem.,Teknologi,Teknologi,0.8762
+Masa sanggah nilai ujian terlalu singkat dan formulir pengajuannya sulit ditemukan.,Akademik,Akademik,0.9953
+Speaker pengumuman darurat di lorong gedung tidak terdengar jelas suaranya.,Fasilitas,Fasilitas,1.0
+Portal pengaduan mahasiswa sering menampilkan halaman putih kosong setelah mengirim formulir.,Teknologi,Teknologi,0.9947
+Koordinasi antara dosen teori dan dosen praktikum kurang sinkron dalam urutan materi.,Akademik,Akademik,0.9957
+Bantal dan kasur di beberapa kamar asrama sudah tipis dan perlu penggantian.,Fasilitas,Teknologi,0.5628
+Koneksi VPN kampus untuk mengakses server praktikum dari rumah sering terputus setiap lima menit.,Teknologi,Teknologi,0.9133
+Pengumuman kelulusan mata kuliah prasyarat terlambat sehingga menghambat rencana KRS.,Akademik,Akademik,0.9953
+Mesin pencetak dokumen di koperasi mahasiswa sering kehabisan kertas dan macet.,Fasilitas,Fasilitas,1.0
+Tampilan jadwal kuliah di aplikasi kampus menampilkan zona waktu yang keliru.,Teknologi,Teknologi,0.9913
+Kurangnya panduan penulisan laporan tugas akhir sesuai format terbaru fakultas.,Akademik,Akademik,0.9952
+Area tunggu jemputan di depan gerbang utama tidak memiliki bangku yang memadai.,Fasilitas,Fasilitas,1.0
+Printer jaringan di laboratorium tugas akhir tidak terdeteksi oleh laptop mahasiswa.,Teknologi,Teknologi,0.9891
+Waktu tunggu verifikasi berkas yudisium oleh staf akademik memakan waktu hampir dua minggu.,Akademik,Akademik,0.9946
+Kaca jendela di ruang kelas lantai dua retak dan berisiko pecah jika terkena angin kencang.,Fasilitas,Fasilitas,1.0
+Sistem pengajuan surat online tidak mengirimkan nomor registrasi setelah formulir dikirim.,Teknologi,Teknologi,0.994
+Jadwal kuliah pagi terlalu padat tanpa jeda istirahat yang cukup menuju kelas berikutnya.,Akademik,Akademik,0.844
+Ruang laktasi dan ruang istirahat bagi mahasiswa sakit belum tersedia di gedung baru.,Fasilitas,Fasilitas,1.0
+Website resmi program studi lambat dibuka dan beberapa tautan unduhan panduan rusak.,Teknologi,Akademik,0.5706
+Tidak adanya pemberitahuan resmi ketika dosen berhalangan hadir mengajar di kelas.,Akademik,Akademik,0.9959
+Sistem antrean di kantin utama tidak teratur sehingga mahasiswa saling berdesakan.,Fasilitas,Fasilitas,0.9996
+Port USB pada komputer di meja depan laboratorium banyak yang tidak berfungsi.,Teknologi,Teknologi,0.9968
+Permohonan legalisir ijazah dan transkrip membutuhkan antrean panjang di loket akademik.,Akademik,Akademik,0.9959
+Ketersediaan stopkontak di gazebo taman belajar belum berfungsi sejak bulan lalu.,Fasilitas,Fasilitas,1.0
+Sesi login di portal e-learning tiba-tiba keluar sendiri saat mahasiswa sedang mengetik esai.,Teknologi,Teknologi,0.8855
+Kuota peserta seminar nasional wajib kampus langsung habis dalam hitungan menit.,Akademik,Akademik,0.9963
+Pintu toilet di gedung serbaguna kuncinya rusak dan tidak bisa ditutup rapat.,Fasilitas,Fasilitas,1.0
+Aplikasi pemantau nilai tidak menampilkan rincian bobot komponen penilaian mata kuliah.,Teknologi,Akademik,0.875
+Format pengumpulan tugas di setiap mata kuliah berbeda-beda dan membingungkan mahasiswa.,Akademik,Akademik,0.9744
+Lapangan basket membutuhkan perbaikan ring dan pengecatan ulang garis lapangan.,Fasilitas,Fasilitas,1.0
+Akses SSH ke server praktikum diblokir oleh firewall jaringan Wi-Fi kampus.,Teknologi,Teknologi,0.994
+Proses validasi KRS oleh dosen wali sering tertunda hingga melewati tenggat pembayaran.,Akademik,Akademik,0.9954
+Pengharum ruangan dan tisu di kamar mandi gedung utama jarang diisi ulang.,Fasilitas,Fasilitas,0.9951
+Sistem pendaftaran wisuda daring mengalami crash saat mengunggah pas foto beresolusi tinggi.,Teknologi,Teknologi,0.9941
+Kurangnya pelatihan penggunaan perangkat lunak pendukung riset bagi mahasiswa tingkat akhir.,Akademik,Akademik,0.9915
+Ruang studio multimedia kurang kedap suara sehingga bising dari luar masuk saat rekaman.,Fasilitas,Fasilitas,1.0
+Layar monitor di laboratorium desain memiliki warna yang pudar dan berkedip-kedip.,Teknologi,Teknologi,0.9964
+Jadwal praktikum sore sering selesai melewati jam operasional transportasi umum kampus.,Akademik,Akademik,0.9964
+Atap parkiran mobil dosen dan tamu mengalami rembesan air di bagian sudut.,Fasilitas,Fasilitas,1.0
+Fitur ekspor transkrip ke PDF pada portal mahasiswa memotong kolom nilai semester terakhir.,Teknologi,Teknologi,0.9901
+Informasi syarat kelulusan dan poin keaktifan mahasiswa tidak terpusat di satu panduan.,Akademik,Akademik,0.9957
+Kapasitas rak penitipan tas di depan perpustakaan sudah tidak menampung barang pengunjung.,Fasilitas,Fasilitas,1.0
+Koneksi Wi-Fi di perpustakaan meminta login ulang setiap berpindah lantai gedung.,Teknologi,Teknologi,0.9969
+Pembatalan kelas secara sepihak di hari yang sama merugikan mahasiswa yang sudah hadir.,Akademik,Akademik,0.9957
+Kursi tunggu di depan ruang administrasi keuangan terlalu sedikit dan sempit.,Fasilitas,Fasilitas,1.0
+Bot layanan informasi akademik di web kampus sering memberikan jawaban yang tidak relevan.,Teknologi,Akademik,0.7018
+Revisi nilai hasil remidi belum masuk ke sistem pelaporan akademik semester ini.,Akademik,Akademik,0.9935
+Saluran pembuangan air di dekat asrama mengeluarkan bau tidak sedap saat cuaca panas.,Fasilitas,Fasilitas,1.0
+Sistem backup tugas di LMS gagal memulihkan draf jawaban kuis ketika listrik sempat padam.,Teknologi,Teknologi,0.994
+Kurangnya dosen pengajar untuk mata kuliah peminatan sehingga kelas digabung terlalu besar.,Akademik,Akademik,0.9993
+Papan mading informasi organisasi mahasiswa sudah rapuh dan kacanya pecah.,Fasilitas,Fasilitas,1.0
+Pembaruan sistem operasi komputer lab memakan waktu lama dan mengganggu jam praktikum.,Teknologi,Teknologi,0.9923
