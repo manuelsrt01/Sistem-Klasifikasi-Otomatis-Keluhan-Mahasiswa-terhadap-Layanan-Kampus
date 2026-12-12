@@ -245,59 +245,295 @@ def build_model_info() -> str:
     )
 
 
+APPLE_UI_CSS = """
+.gradio-container {
+    --app-bg: #f2f2f7;
+    --app-surface: #ffffff;
+    --app-text: #1c1c1e;
+    --app-secondary: #5c5c63;
+    --app-accent: #0071ec;
+    --app-line: #d8d8de;
+    background: var(--app-bg) !important;
+    color: var(--app-text) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .gradio-container {
+        --app-bg: #000000;
+        --app-surface: #1c1c1e;
+        --app-text: #f5f5f7;
+        --app-secondary: #c7c7cc;
+        --app-accent: #0974df;
+        --app-line: #38383a;
+    }
+}
+
+#app-shell {
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+    color: var(--app-text);
+}
+
+#app-header {
+    align-items: center;
+    gap: 24px;
+    padding: 22px 4px 28px;
+}
+
+#app-header .app-eyebrow p {
+    margin: 0 0 8px;
+    color: var(--app-secondary);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#app-title h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+}
+
+#app-description p {
+    max-width: 62ch;
+    margin: 12px 0 0;
+    color: var(--app-secondary);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+#model-status {
+    min-width: 210px;
+    padding: 18px 20px;
+    border: 1px solid var(--app-line);
+    border-radius: 20px;
+    background: var(--app-surface);
+}
+
+#model-status p { margin: 0; }
+#model-status strong { color: var(--app-text); font-size: 0.9375rem; }
+#model-status .status-detail { color: var(--app-secondary); font-size: 0.8125rem; }
+
+#workspace-tabs { margin-top: 4px; }
+#workspace-tabs [role="tablist"] {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    gap: 4px;
+    padding: 5px;
+    overflow-x: auto;
+    border: 1px solid var(--app-line);
+    border-radius: 15px;
+    background: var(--app-bg);
+}
+
+#workspace-tabs [role="tab"] {
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 0 !important;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--app-secondary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#workspace-tabs [role="tab"][aria-selected="true"] {
+    background: var(--app-surface);
+    color: var(--app-text);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+#workspace-tabs .tabitem {
+    padding: 22px 0 0;
+    border: 0;
+    background: transparent;
+}
+
+#prediction-grid, #csv-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+    align-items: start;
+    gap: 18px;
+}
+
+#prediction-grid > *, #csv-grid > * { min-width: 0; width: auto !important; }
+
+.app-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--app-line);
+    border-radius: 22px;
+    background: var(--app-surface);
+}
+
+.app-card h2, .app-card h3 { color: var(--app-text); letter-spacing: -0.025em; }
+.app-card p { color: var(--app-secondary); line-height: 1.55; }
+.app-card label { color: var(--app-text) !important; font-weight: 600 !important; }
+
+#app-shell textarea, #app-shell input {
+    border-color: var(--app-line) !important;
+    border-radius: 13px !important;
+    font-size: 1rem !important;
+}
+
+#app-shell button {
+    min-height: 44px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+#app-shell button.primary {
+    border-color: var(--app-accent) !important;
+    background: var(--app-accent) !important;
+    color: #ffffff !important;
+}
+
+#app-shell button:focus-visible,
+#app-shell [role="tab"]:focus-visible,
+#app-shell textarea:focus-visible,
+#app-shell input:focus-visible {
+    outline: 3px solid var(--app-accent) !important;
+    outline-offset: 2px;
+}
+
+#single-submit, #batch-submit { width: 100%; }
+#result-output textarea { min-height: 104px; font-weight: 600; }
+#model-info h3 { margin-top: 24px; }
+#model-info li { margin: 8px 0; line-height: 1.5; }
+#app-shell .prose { color: var(--app-text); }
+
+@media (max-width: 760px) {
+    #app-shell { padding: 16px 14px 36px; }
+    #app-header { align-items: stretch; flex-direction: column; gap: 16px; padding: 12px 2px 22px; }
+    #model-status { width: 100%; min-width: 0; }
+    #workspace-tabs [role="tablist"] { width: 100%; }
+    #workspace-tabs [role="tab"] { flex: 1 0 auto; padding-inline: 12px; }
+    #prediction-grid, #csv-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .app-card { padding: 18px; border-radius: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #app-shell *, #app-shell *::before, #app-shell *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+"""
+
+
 with gr.Blocks(title="Klasifikasi Keluhan Mahasiswa - Kelompok 11") as demo:
-    gr.Markdown(
-        "# Sistem Klasifikasi Otomatis Keluhan Mahasiswa terhadap Layanan Kampus\n"
-        "**Kelompok 11 — 10S3001 Kecerdasan Buatan** | Metode: **NLP (TF-IDF + Support Vector Machine)**"
-    )
+    with gr.Column(elem_id="app-shell"):
+        with gr.Row(elem_id="app-header"):
+            with gr.Column(scale=5):
+                gr.Markdown(
+                    "<p>LAYANAN KAMPUS &nbsp;·&nbsp; KELOMPOK 11</p>",
+                    elem_classes="app-eyebrow",
+                )
+                gr.Markdown("# Klasifikasi keluhan kampus", elem_id="app-title")
+                gr.Markdown(
+                    "Bantu arahkan keluhan mahasiswa ke kategori yang tepat. "
+                    "Hasil klasifikasi tetap dapat ditinjau oleh petugas kampus.",
+                    elem_id="app-description",
+                )
+            with gr.Column(scale=2, elem_id="model-status"):
+                gr.Markdown(
+                    "**Model aktif**  \n"
+                    "TF-IDF · Support Vector Machine  \n"
+                    "<span class='status-detail'>Akademik · Fasilitas · Teknologi</span>"
+                )
 
-    with gr.Tab("1. Input Keluhan Langsung"):
-        inp_text = gr.Textbox(
-            label="Masukkan Teks Keluhan Mahasiswa (Tanpa Identitas Pribadi)",
-            placeholder="Contoh: Wi-Fi di gedung kuliah lantai 2 sering terputus saat mengunggah tugas ke LMS.",
-            lines=3,
-        )
-        btn_predict = gr.Button("Klasifikasikan Keluhan", variant="primary")
-        out_label = gr.Textbox(label="Hasil Prediksi & Catatan Transparansi", lines=3)
-        out_probs = gr.Label(label="Skor Probabilitas per Kategori")
-        with gr.Row():
-            out_kw = gr.Textbox(label="Kata Kunci Berpengaruh (TF-IDF)")
-            out_time = gr.Textbox(label="Waktu Inferensi")
+        with gr.Tabs(elem_id="workspace-tabs"):
+            with gr.Tab("Satu keluhan"):
+                with gr.Row(elem_id="prediction-grid"):
+                    with gr.Column(elem_classes="app-card"):
+                        gr.Markdown("### Tulis keluhan")
+                        gr.Markdown("Hindari memasukkan nama, NIM, nomor telepon, atau informasi pribadi lainnya.")
+                        inp_text = gr.Textbox(
+                            label="Isi keluhan",
+                            placeholder="Contoh: Wi-Fi di gedung kuliah sering terputus saat mengunggah tugas.",
+                            lines=5,
+                        )
+                        btn_predict = gr.Button(
+                            "Klasifikasikan keluhan",
+                            variant="primary",
+                            elem_id="single-submit",
+                        )
+                        gr.Examples(
+                            examples=[
+                                ["Nilai ujian tengah semester belum diumumkan di portal akademik."],
+                                ["AC di ruang kelas lantai 3 mati sehingga ruangan terasa sangat panas."],
+                                ["Portal KRS error 504 saat diakses bersama-sama di awal semester."],
+                            ],
+                            inputs=inp_text,
+                        )
 
-        gr.Examples(
-            examples=[
-                ["Nilai ujian tengah semester belum diumumkan di portal akademik."],
-                ["AC di ruang kelas lantai 3 mati sehingga ruangan terasa sangat panas."],
-                ["Portal KRS error 504 saat diakses bersama-sama di awal semester."],
-            ],
-            inputs=inp_text,
-        )
-        btn_predict.click(
-            fn=handle_single_prediction,
-            inputs=inp_text,
-            outputs=[out_label, out_probs, out_kw, out_time],
-        )
+                    with gr.Column(elem_classes="app-card"):
+                        gr.Markdown("### Hasil klasifikasi")
+                        out_label = gr.Textbox(
+                            label="Kategori dan catatan",
+                            placeholder="Hasil prediksi akan tampil di sini.",
+                            lines=3,
+                            interactive=False,
+                            elem_id="result-output",
+                        )
+                        out_probs = gr.Label(label="Skor keyakinan per kategori")
+                        with gr.Row():
+                            out_kw = gr.Textbox(label="Kata kunci utama", interactive=False)
+                            out_time = gr.Textbox(label="Waktu proses", interactive=False)
 
-    with gr.Tab("2. Pengujian Dataset (CSV)"):
-        gr.Markdown(
-            "Unggah file `.csv` dengan kolom `teks_keluhan` (opsional: sertakan kolom `kategori` untuk menghitung akurasi). "
-            "Jika dikosongkan, sistem akan menguji `keluhan_mahasiswa_150.csv`."
-        )
-        inp_file = gr.File(label="Unggah Dataset CSV", file_types=[".csv"])
-        btn_batch = gr.Button("Jalankan Klasifikasi Dataset", variant="primary")
-        out_summary = gr.Textbox(label="Ringkasan Evaluasi & Waktu Eksekusi", lines=5)
-        out_table = gr.Dataframe(label="Pratinjau Hasil Klasifikasi (50 Baris Pertama)")
-        out_download = gr.File(label="Unduh Hasil Prediksi Lengkap (.csv)")
+                btn_predict.click(
+                    fn=handle_single_prediction,
+                    inputs=inp_text,
+                    outputs=[out_label, out_probs, out_kw, out_time],
+                )
 
-        btn_batch.click(
-            fn=handle_csv_prediction,
-            inputs=inp_file,
-            outputs=[out_table, out_summary, out_download],
-        )
+            with gr.Tab("Banyak keluhan"):
+                gr.Markdown("## Klasifikasikan file CSV")
+                gr.Markdown(
+                    "Gunakan kolom `teks_keluhan`. Tambahkan kolom `kategori` bila ingin "
+                    "membandingkan hasil prediksi dengan label yang tersedia."
+                )
+                with gr.Row(elem_id="csv-grid"):
+                    with gr.Column(elem_classes="app-card"):
+                        inp_file = gr.File(label="Pilih file CSV", file_types=[".csv"])
+                        btn_batch = gr.Button(
+                            "Klasifikasikan file",
+                            variant="primary",
+                            elem_id="batch-submit",
+                        )
+                        out_download = gr.File(label="Unduh hasil lengkap")
+                    with gr.Column(elem_classes="app-card"):
+                        out_summary = gr.Textbox(
+                            label="Ringkasan pemrosesan",
+                            lines=5,
+                            interactive=False,
+                        )
 
-    with gr.Tab("3. Evaluasi Model & Etika AI"):
-        gr.Markdown(build_model_info())
+                with gr.Column(elem_classes="app-card"):
+                    out_table = gr.Dataframe(label="Pratinjau hasil — 50 baris pertama")
+
+                btn_batch.click(
+                    fn=handle_csv_prediction,
+                    inputs=inp_file,
+                    outputs=[out_table, out_summary, out_download],
+                )
+
+            with gr.Tab("Model & etika"):
+                gr.Markdown("## Tentang model")
+                with gr.Column(elem_classes="app-card"):
+                    gr.Markdown(build_model_info(), elem_id="model-info")
 
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(css=APPLE_UI_CSS)
