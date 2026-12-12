@@ -223,7 +223,7 @@ def handle_csv_prediction(file_obj):
         result_df, summary = classifier.predict_batch(df)
         out_csv = os.path.join(BASE_DIR, "hasil_prediksi_keluhan.csv")
         result_df.to_csv(out_csv, index=False, encoding="utf-8")
-        return result_df.head(50), summary, out_csv
+        return result_df, summary, out_csv
     except Exception as exc:
         return pd.DataFrame(), f"Gagal memproses CSV: {exc}", None
 
@@ -521,7 +521,7 @@ with gr.Blocks(title="Klasifikasi Keluhan Mahasiswa - Kelompok 11") as demo:
                         )
 
                 with gr.Column(elem_classes="app-card"):
-                    out_table = gr.Dataframe(label="Pratinjau hasil — 50 baris pertama")
+                    out_table = gr.Dataframe(label="Seluruh hasil klasifikasi")
 
                 btn_batch.click(
                     fn=handle_csv_prediction,
