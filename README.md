@@ -263,64 +263,50 @@ klasifikasi-keluhan-mahasiswa/
 
 ## 9. 🗃️ Dataset
 
-### 9.1 Ketentuan
+### 9.1 Dataset yang dipakai
 
-- **Minimal 100 data** (syarat tugas). **Target: ±300 data** (±100 per kategori) agar evaluasi lebih bermakna.
-- **Seimbang antar kategori** (prinsip keadilan).
-- Bahasa Indonesia dengan variasi gaya: formal, santai, singkatan, kesalahan ketik ringan.
-- **Tanpa data pribadi** (nama, NIM, nomor telepon, e-mail, nama dosen).
+File utama: [`keluhan_mahasiswa_150.csv`](keluhan_mahasiswa_150.csv). Dataset berisi 150 keluhan berlabel, yaitu 50 data untuk setiap kategori. Ini memenuhi batas minimal 100 data pada tugas.
 
-### 9.2 Format File `data/keluhan.csv`
+### 9.2 Kolom
 
-| Kolom | Tipe | Keterangan |
-|---|---|---|
-| `id` | integer | Nomor unik data |
-| `teks` | string | Isi keluhan (tanpa identitas pribadi) |
-| `label` | string | Salah satu dari: `Akademik`, `Fasilitas`, `Teknologi` |
-| `sumber` | string | Asal data: `manual`, `form`, atau `ai_dibantu` |
+| Kolom | Isi |
+|---|---|
+| `id_keluhan` | ID unik untuk menemukan dan membahas satu baris. ID tidak dipakai sebagai fitur model. |
+| `teks_keluhan` | Teks keluhan yang dibaca dan diproses oleh model. |
+| `kategori` | Label target: `Akademik`, `Fasilitas`, atau `Teknologi`. |
 
-### 9.3 Contoh Isi Dataset
+Contoh baris:
 
 ```csv
-id,teks,label,sumber
-1,"Jadwal kuliah saya bentrok dengan mata kuliah lain dan belum ada solusi dari prodi",Akademik,manual
-2,"Nilai UTS sudah 3 minggu belum juga dikeluarkan oleh dosen",Akademik,manual
-3,"Dosen pengampu sering tidak hadir tanpa pemberitahuan",Akademik,manual
-4,"AC di ruang kelas 304 mati sudah seminggu jadi panas banget",Fasilitas,manual
-5,"Toilet lantai 2 gedung B kotor dan tidak ada air",Fasilitas,manual
-6,"Parkiran motor terlalu sempit dan sering penuh",Fasilitas,manual
-7,"Wifi kampus lemot banget gak bisa dipake buat zoom",Teknologi,manual
-8,"Portal akademik sering error pas jam KRS",Teknologi,manual
-9,"Gak bisa login e-learning padahal password sudah benar",Teknologi,manual
-10,"Proyektor di ruang 301 tidak menyala sama sekali",Fasilitas,manual
+id_keluhan,teks_keluhan,kategori
+KEL-001,"Jadwal kuliah pengganti sering bentrok dengan mata kuliah lain tanpa pemberitahuan awal.",Akademik
+KEL-051,"Pendingin ruangan di gedung kuliah lantai tiga tidak berfungsi sehingga kelas terasa panas.",Fasilitas
+KEL-101,"Koneksi Wi-Fi kampus di gedung perkuliahan sering terputus saat mengunggah tugas ke LMS.",Teknologi
 ```
 
-### 9.4 Cara Mengumpulkan Data
+### 9.3 Arti kategori
 
-1. **Tulis sendiri** (tiap anggota membuat ±100 keluhan dengan gaya berbeda).
-2. **Google Form anonim**: minta teman sekelas menyumbang contoh keluhan (tanpa identitas).
-3. **Dibantu AI** untuk memperbanyak variasi, **tetapi wajib dicek manual** dan ditandai `ai_dibantu` pada kolom `sumber`. Cantumkan hal ini di dokumen sebagai bentuk transparansi.
+| Kategori | Dipakai untuk keluhan tentang |
+|---|---|
+| Akademik | Jadwal, nilai, KRS, perkuliahan, dan administrasi akademik. |
+| Fasilitas | Ruang kelas, AC, toilet, parkir, dan sarana fisik kampus. |
+| Teknologi | Wi-Fi, portal, LMS, aplikasi, dan sistem informasi kampus. |
 
-### 9.5 Daftar Periksa Kualitas Data
+Jika keluhan menyentuh lebih dari satu kategori, pilih kategori yang menjelaskan akar masalah utamanya. Contoh: Wi-Fi lambat saat mengisi KRS masuk `Teknologi` karena akar masalahnya jaringan.
 
-- [ ] Jumlah data per kategori seimbang (selisih ≤ 10%).
-- [ ] Tidak ada duplikat teks.
-- [ ] Tidak ada data pribadi.
-- [ ] Label konsisten dengan panduan pelabelan.
-- [ ] Ada variasi panjang dan gaya kalimat.
-- [ ] Tidak ada baris kosong atau label salah ketik.
+### 9.4 Cara aplikasi memakai dataset
 
-Skrip pengecekan cepat:
+- Pelatihan membaca kolom `teks_keluhan` dan `kategori`, lalu membagi data secara stratified 80:20 untuk evaluasi.
+- Tab CSV menerima `teks_keluhan`; kolom `kategori` bersifat opsional dan dipakai untuk menghitung akurasi hasil.
+- `id_keluhan` boleh ikut pada CSV input dan akan terbawa ke hasil prediksi, tetapi tidak memengaruhi klasifikasi.
+- [`hasil_prediksi_keluhan.csv`](hasil_prediksi_keluhan.csv) adalah keluaran aplikasi, bukan dataset utama.
+- Model tersimpan di `model_svm_keluhan.pkl`. Jika file model itu sudah ada, aplikasi memuat model tersimpan; mengubah dataset saja tidak otomatis melatih ulang model.
 
-```python
-import pandas as pd
+### 9.5 Pemeriksaan dataset
 
-df = pd.read_csv("data/keluhan.csv")
-print(df["label"].value_counts())
-print("Duplikat:", df["teks"].duplicated().sum())
-print("Kosong:", df["teks"].isna().sum())
-print(df["teks"].str.len().describe())
-```
+Pemeriksaan format menemukan 150 baris data, 50 per kategori, tanpa baris kosong atau teks duplikat. Pemeriksaan pola e-mail, nomor telepon, dan rangkaian 8–12 digit juga tidak menemukan kecocokan. Label tetap perlu ditinjau kelompok terhadap panduan pelabelan. Pemeriksaan pola tidak menggantikan peninjauan manual isi keluhan.
+
+Asal pengumpulan setiap contoh belum dicatat sebagai kolom. Jika data nyata ditambahkan, catat sumber dan pastikan tidak ada identitas pribadi.
 
 ---
 
@@ -416,22 +402,7 @@ gradio>=4.0
 
 ## 12. ▶️ Cara Menjalankan
 
-### Langkah 1: Siapkan dataset
-
-Pastikan `data/keluhan.csv` sudah terisi minimal 100 baris (target ±300).
-
-### Langkah 2: Latih model
-
-```bash
-python -m src.train
-```
-
-Keluaran yang dihasilkan:
-- `models/model_svm.joblib`
-- `reports/classification_report.txt`
-- `reports/confusion_matrix.png`
-
-### Langkah 3: Jalankan aplikasi
+### Langkah 1: Jalankan aplikasi
 
 ```bash
 python app.py
@@ -439,20 +410,22 @@ python app.py
 
 Buka alamat yang tampil di terminal (biasanya `http://127.0.0.1:7860`).
 
-### Langkah 4: Gunakan aplikasi
+### Langkah 2: Gunakan aplikasi
 
-- **Tab "Klasifikasi Teks"**: ketik keluhan lalu klik **Klasifikasikan**.
-- **Tab "Klasifikasi CSV"**: unggah CSV yang memiliki kolom `teks`, lalu unduh hasilnya.
-- **Tab "Evaluasi Model"**: lihat laporan metrik dan confusion matrix.
+- **Satu keluhan**: ketik keluhan lalu klasifikasikan.
+- **Banyak keluhan**: unggah CSV dengan kolom `teks_keluhan`; `kategori` opsional untuk menghitung akurasi.
+- **Model & etika**: lihat ringkasan evaluasi dan prinsip penggunaan AI.
 
 ### Format CSV Input (untuk Tab CSV)
 
 ```csv
-teks
-"Wifi di perpustakaan sering putus"
-"Nilai saya belum keluar padahal sudah lewat batas"
-"Kursi di kelas banyak yang patah"
+teks_keluhan,kategori
+"Wi-Fi di perpustakaan sering putus",Teknologi
+"Nilai saya belum keluar padahal sudah lewat batas",Akademik
+"Kursi di kelas banyak yang patah",Fasilitas
 ```
+
+Kolom `kategori` boleh dihilangkan jika file hanya akan diklasifikasikan. Jika isi dataset utama diubah, latih ulang model karena aplikasi akan memuat file model yang sudah ada.
 
 ---
 
@@ -609,20 +582,20 @@ from sklearn.model_selection import train_test_split
 from src.classifier import KATEGORI, KeluhanClassifier
 from src.preprocessing import bersihkan_teks
 
-PATH_DATA = "data/keluhan.csv"
+PATH_DATA = "keluhan_mahasiswa_150.csv"
 
 
 def main():
-    df = pd.read_csv(PATH_DATA).dropna(subset=["teks", "label"])
-    df = df.drop_duplicates(subset="teks")
-    print("Distribusi label:\n", df["label"].value_counts(), "\n")
+    df = pd.read_csv(PATH_DATA).dropna(subset=["teks_keluhan", "kategori"])
+    df = df.drop_duplicates(subset="teks_keluhan")
+    print("Distribusi kategori:\n", df["kategori"].value_counts(), "\n")
 
-    df["teks_bersih"] = df["teks"].apply(bersihkan_teks)
+    df["teks_bersih"] = df["teks_keluhan"].apply(bersihkan_teks)
     df = df[df["teks_bersih"].str.len() > 0]
 
     X_latih, X_uji, y_latih, y_uji = train_test_split(
-        df["teks_bersih"], df["label"],
-        test_size=0.2, stratify=df["label"], random_state=42,
+        df["teks_bersih"], df["kategori"],
+        test_size=0.2, stratify=df["kategori"], random_state=42,
     )
 
     model = KeluhanClassifier()
@@ -876,7 +849,7 @@ Keluhan masuk → Prediksi AI (kategori + keyakinan)
 |---|---|---|---|
 | 1 | Persetujuan judul dan metode dengan dosen | Persetujuan | ⬜ |
 | 2 | Penyusunan panduan pelabelan | `docs/panduan_pelabelan.md` | ⬜ |
-| 3 | Pengumpulan dan pelabelan dataset (≥100, target ±300) | `data/keluhan.csv` | ⬜ |
+| 3 | Pengumpulan dan pelabelan dataset (≥100, target ±300) | `keluhan_mahasiswa_150.csv` | ⬜ |
 | 4 | Implementasi preprocessing | `src/preprocessing.py` | ⬜ |
 | 5 | Pelatihan SVM dan baseline | `src/train.py`, model | ⬜ |
 | 6 | Tuning dan evaluasi | `reports/` | ⬜ |
@@ -972,7 +945,7 @@ __pycache__/
 ### Aturan Kerja Tim
 
 1. Jangan bekerja langsung di `main`.
-2. Beri tahu anggota lain sebelum mengubah `data/keluhan.csv` (hindari konflik).
+2. Beri tahu anggota lain sebelum mengubah `keluhan_mahasiswa_150.csv` (hindari konflik).
 3. Setiap perubahan dataset dicatat di pesan commit (`data: tambah 30 keluhan Teknologi`).
 
 ---
